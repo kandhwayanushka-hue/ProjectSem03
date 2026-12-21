@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom variables */
+:root {
+  --bg-color: #f8f9fa;
+  --text-color: #212529;
+  --primary: #e94560;
+  --primary-dark: #ce3a54;
+  --card-bg: #ffffff;
+  --border-color: #dee2e6;
+}
