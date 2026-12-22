@@ -188,7 +188,9 @@ This semester project covers the core essential features needed for a cooperativ
 
 ## Live Demo
 
-The platform can be tested locally using the demo credentials above. For the full Smart India Hackathon experience, see the deployed version at the main SIH26 repository.
+🚀 **Frontend (Vercel):** https://frontend-tau-one-51.vercel.app
+
+The platform is deployed live and can be tested using the demo credentials above. You can also run it locally with the steps in [Local Development](#local-development).
 
 ---
 
