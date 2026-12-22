@@ -8,8 +8,4 @@ services:
     startCommand: npm start
     envVars:
       - key: NODE_VERSION
-        value: 18.20.4
-      - key: CORS_ORIGIN
-        sync: false
-      - key: MONGODB_URI
-        sync: false
+        value: 20.11.1
