@@ -1,49 +1,47 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export function Navbar({ role = null, onLogout }) {
-  const { user, loading } = useAuth();
-
-  if (loading) {
-    return (
-      <nav className="navbar">
-        <div className="logo">Loading...</div>
-      </nav>
-    );
-  }
+  const { user } = useAuth();
 
   return (
     <nav className="navbar">
-      <div className="logo">Sahakar Gig</div>
+      <Link to="/" className="logo">Sahakar Gig</Link>
       <div className="nav-links">
         {role === 'customer' && (
-          <a href="/customer">My Dashboard</a>
-          <a href="/jobs">My Jobs</a>
+          <>
+            <Link to="/customer">My Dashboard</Link>
+          </>
         )}
         {role === 'worker' && (
-          <a href="/worker">Worker Dashboard</a>
-          <a href="/jobs">Available Jobs</a>
+          <>
+            <Link to="/worker">Worker Dashboard</Link>
+          </>
         )}
         {role === 'society' && (
-          <a href="/society">Society Dashboard</a>
-          <a href="/workers">Worker Management</a>
+          <>
+            <Link to="/society">Society Dashboard</Link>
+          </>
         )}
         {!role && (
-          <Link to="/">Home</Link>
+          <>
+            <Link to="/">Home</Link>
+            <Link to="/login">Login</Link>
+            <Link to="/register">Register</Link>
+          </>
         )}
       </div>
       <div className="auth-actions">
         {user ? (
           <>
-            <span className="mr-2">Hello, {user.name}</span>
+            <span className="text-sm text-slate-600">Hello, {user.name}</span>
             <button onClick={onLogout} className="btn btn-primary px-4 py-2">
               Logout
             </button>
           </>
         ) : (
-          <>
-            <button onClick={() => console.log('Login')} className="btn btn-primary px-4 py-2">Login</button>
-          </>
+          <Link to="/login" className="btn btn-primary px-4 py-2">Login</Link>
         )}
       </div>
     </nav>

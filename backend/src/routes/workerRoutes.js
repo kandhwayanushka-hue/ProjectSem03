@@ -1,17 +1,18 @@
 import express from 'express';
 import { auth } from '../middleware/auth.js';
+import { mockStore } from '../config/db.js';
 
 const router = express.Router();
 
 // Register a new worker
 router.post('/register', auth, async (req, res) => {
-  const { 
-    name, 
-    primarySkill, 
-    secondarySkills, 
-    certifications, 
-    location, 
-    hourlyRate 
+  const {
+    name,
+    primarySkill,
+    secondarySkills,
+    certifications,
+    location,
+    hourlyRate
   } = req.body;
 
   if (!name || !primarySkill) {
@@ -41,7 +42,7 @@ router.post('/register', auth, async (req, res) => {
 router.patch('/status', auth, async (req, res) => {
   const { isOnline } = req.body;
   const worker = mockStore.workers.find(w => w.id === req.userId);
-  
+
   if (!worker) return res.status(404).json({ message: 'Worker not found' });
 
   worker.isOnline = isOnline ?? true;
@@ -57,7 +58,7 @@ router.get('/profile', auth, async (req, res) => {
 
 // Get all workers (for job allocation)
 router.get('/', auth, async (req, res) => {
-  const workers = mockStore.workers.filter(w => w.isOnline || true);
+  const workers = mockStore.workers;
   res.json({ workers });
 });
 

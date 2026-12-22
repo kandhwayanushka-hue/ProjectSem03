@@ -1,6 +1,4 @@
-import jwt from 'jsonwebtoken';
-
-const JWT_SECRET = 'sih-sem03-demo-secret-key';
+import { mockStore } from '../config/db.js';
 
 // Simple authentication middleware for demo
 export const auth = (req, res, next) => {
@@ -11,17 +9,21 @@ export const auth = (req, res, next) => {
 
     if (authHeader && authHeader.startsWith('Bearer ')) {
       const token = authHeader.split(' ')[1];
-      // Decode simple demo token
-      const payload = token.replace('demo-token-', '').split('-');
-      userId = payload[0];
+      if (token.startsWith('demo-token-')) {
+        // Token format: demo-token-<userId>-<timestamp>
+        const raw = token.slice('demo-token-'.length);
+        userId = raw.slice(0, raw.lastIndexOf('-'));
+      } else {
+        userId = req.query.demoId || 'CUST-001';
+      }
     } else {
       // Default demo user if no token provided
-      userId = req.query.demoId || 'USR-DEMO-001';
+      userId = req.query.demoId || 'CUST-001';
     }
 
     // Attach user info to request
     req.userId = userId;
-    
+
     // Find user in mock store
     const user = mockStore.users.find(u => u.id === userId);
     if (!user) {
@@ -29,7 +31,7 @@ export const auth = (req, res, next) => {
       const demoUser = {
         id: userId,
         name: 'Demo User',
-        email: 'demo@coop.io',
+        email: `${userId.toLowerCase()}@demo.coop`,
         password: 'password123',
         role: 'customer',
         phone: '9876543210',
@@ -48,7 +50,7 @@ export const auth = (req, res, next) => {
 export const authorize = (...roles) => {
   return (req, res, next) => {
     if (!req.userId) return res.status(401).json({ message: 'Unauthorized' });
-    
+
     const user = mockStore.users.find(u => u.id === req.userId);
     if (!user) return res.status(404).json({ message: 'User not found' });
 

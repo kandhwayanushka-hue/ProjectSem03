@@ -1,5 +1,6 @@
 import express from 'express';
 import { auth } from '../middleware/auth.js';
+import { mockStore } from '../config/db.js';
 
 const router = express.Router();
 

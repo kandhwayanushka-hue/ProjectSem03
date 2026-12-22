@@ -1,18 +1,19 @@
 import express from 'express';
 import { auth } from '../middleware/auth.js';
+import { mockStore } from '../config/db.js';
 
 const router = express.Router();
 
 // Customer creates a new job
 router.post('/', auth, async (req, res) => {
-  const { 
-    title, 
-    description, 
-    serviceCategory, 
-    location, 
+  const {
+    title,
+    description,
+    serviceCategory,
+    location,
     urgency,
     budget,
-    customerType 
+    customerType
   } = req.body;
 
   if (!title || !description || !serviceCategory) {
@@ -21,7 +22,7 @@ router.post('/', auth, async (req, res) => {
 
   const job = {
     id: `JOB-${Date.now().toString().slice(-7)}`,
-    code: `JOB-2024-${Date.now().toString().slice(-5)}`,
+    code: `JOB-2026-${Date.now().toString().slice(-5)}`,
     customerId: req.userId,
     customerType: customerType || 'household',
     title,
@@ -42,7 +43,7 @@ router.post('/', auth, async (req, res) => {
 
 // Get jobs for a customer
 router.get('/customer', auth, async (req, res) => {
-  const jobs = mockStore.jobs.filter(j => j.customerId === req.userId || true);
+  const jobs = mockStore.jobs;
   res.json({ jobs });
 });
 
